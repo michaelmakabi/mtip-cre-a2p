@@ -26,6 +26,7 @@
   .form-row { display: flex; gap: 16px; flex-wrap: wrap; }
   .form-row > div { flex: 1 1 240px; }
   .check { display: flex; align-items: flex-start; gap: 10px; margin: 12px 0; font-size: 14px; }
+  .optional-note { font-size: 14px; margin: 12px 0 0; }
   .check input { margin-top: 4px; }
   .disclosure { font-size: 12px; color: #444; }
   .field-error { font-size: 12px; color: #b3261e; margin: 4px 0 0; }
@@ -66,6 +67,10 @@
       <p>Your text message preferences for MTIP CRE LLC have been recorded. Reply STOP to any message to opt out, or HELP for help.</p>
     </div>
 
+    <div id="success-no-consent" class="success" role="status" hidden>
+      <p>Thank you — your information has been received. You did not opt in to text messages, so we won't text you.</p>
+    </div>
+
     <form id="optin-form" novalidate>
       <div>
         <label class="field-label" for="sms-name">Full name</label>
@@ -85,6 +90,7 @@
         </div>
       </div>
       <div>
+        <p class="optional-note">Both boxes are optional. You can submit this form and use our services without checking either box.</p>
         <div class="check">
           <input type="checkbox" id="sms-consent-transactional" />
           <label for="sms-consent-transactional">Yes, text me about my inquiries, tours, appointments, transactions and account updates from MTIP CRE LLC.</label>
@@ -93,7 +99,6 @@
           <input type="checkbox" id="sms-consent-marketing" />
           <label for="sms-consent-marketing">Also text me deal alerts, offers and promotions from MTIP CRE LLC.</label>
         </div>
-        <p class="field-error" id="err-consent" hidden></p>
       </div>
       <p class="disclosure">By checking a box and submitting, you agree to receive recurring automated text messages from MTIP CRE LLC at the mobile number provided. Message frequency varies. Message and data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of purchase or service. Carriers are not liable for delayed or undelivered messages. See our <a href="/privacy-policy.html">Privacy Policy</a> and <a href="/terms-of-use.html">Terms of Use</a>.</p>
       <p class="form-error" id="form-error" hidden></p>
@@ -145,12 +150,10 @@
     else if (fullName.length > 100) errors.fullName = "Name must be under 100 characters";
     if (phone.length > 30 || !/^[0-9+()\-. \s]+$/.test(phone) || phone.replace(/\D/g, "").length < 10) errors.phone = "Enter a valid mobile number";
     if (email !== "" && (email.length > 255 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))) errors.email = "Enter a valid email";
-    if (!consentTransactional && !consentMarketing) errors.consent = "Check at least one box to opt in.";
 
     setErr("err-fullName", errors.fullName);
     setErr("err-phone", errors.phone);
     setErr("err-email", errors.email);
-    setErr("err-consent", errors.consent);
     if (Object.keys(errors).length) return;
 
     btn.disabled = true;
@@ -181,7 +184,11 @@
         return;
       }
       form.hidden = true;
-      document.getElementById("success").hidden = false;
+      if (consentTransactional || consentMarketing) {
+        document.getElementById("success").hidden = false;
+      } else {
+        document.getElementById("success-no-consent").hidden = false;
+      }
     }).catch(function () {
       btn.disabled = false;
       btn.textContent = "Submit";
