@@ -34,6 +34,10 @@
   button[type="submit"] { background: #0b5394; color: #fff; border: none; border-radius: 999px; padding: 12px 32px; font-size: 15px; font-weight: 600; cursor: pointer; }
   button[type="submit"]:disabled { opacity: 0.6; cursor: default; }
   .success { text-align: center; padding: 24px 0; }
+  .program-terms { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 4px 20px 12px; margin-bottom: 20px; font-size: 14px; color: #1a1a1a; }
+  .program-terms h2 { margin-top: 16px; }
+  .program-terms ul { padding-left: 20px; margin: 8px 0; }
+  .program-terms li { margin: 8px 0; }
 </style>
 </head>
 <body>
@@ -70,6 +74,17 @@
     <div id="success-no-consent" class="success" role="status" hidden>
       <p>Thank you — your information has been received. You did not opt in to text messages, so we won't text you.</p>
     </div>
+
+    <section class="program-terms" aria-label="Text message program terms">
+      <h2>Text message program terms</h2>
+      <ul>
+        <li><strong>Message types:</strong> MTIP CRE LLC sends recurring automated marketing and account-notification text messages, including property tour and appointment reminders, deal and listing alerts, transaction and account updates, customer support messages, membership and leasing updates, and occasional offers and promotions.</li>
+        <li><strong>Message frequency:</strong> Message frequency varies.</li>
+        <li><strong>Message and data rates:</strong> Msg &amp; data rates may apply.</li>
+        <li><strong>How to opt out:</strong> Reply STOP to opt out at any time and end text messages from MTIP CRE LLC. We will send a single confirmation message, then no further messages unless you opt in again. Reply HELP for help, or contact us at (786) 755-1993 or mtip@hey.com.</li>
+      </ul>
+      <p>Consent is not a condition of purchase or service. Carriers are not liable for delayed or undelivered messages. See our <a href="/privacy-policy.html">Privacy Policy</a> and <a href="/terms-of-use.html">Terms of Use</a> for full program details.</p>
+    </section>
 
     <form id="optin-form" novalidate>
       <div>
